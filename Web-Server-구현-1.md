@@ -77,7 +77,7 @@ HTTP Request Header에서 위의 한 줄만 읽어 logger.debug()를 통해 출�
 <img width="1442" alt="port" src="https://github.com/zzawang/be-was-neon/assets/103445254/4ceb9a06-7905-4e70-bab7-107a43997013">
 
 8080 Port로 소켓 서버를 생성하고 클라이언트(브라우저)가 `http://localhost:8080/index.html` 주소를 통해 접속을 하면 연결이 된다고 알고 있었다. <br>
-그렇지만 위 사진에서는 Port가 51773부터 시작하여 1씩 늘어나면서 각 리소스마다 GET요청을 보낼 때 사용된다. 그렇다면 저 Port번호가 의미하는 것은 무엇인가?
+그렇지만 위 사진에서는 Port가 51773부터 시작하여 1씩 늘어나면서 각 리소스마다 GET요청을 보낼 때 사용된다. 그렇다면 저 Port번호가 의미하는 것은 무엇인가? 
 
 <br><br><br>
 
