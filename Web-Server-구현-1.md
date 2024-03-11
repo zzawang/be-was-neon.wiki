@@ -1,9 +1,9 @@
 # 📚 학습 내용
 <br>
 
-## ✏️ 웹 서버 1단계 - index.html 응답
+# ✏️ 웹 서버 1단계 - index.html 응답
 
-### 1. Thread 클래스와 Runnable 인터페이스는 정확히 무엇이 다른 것일까?
+## 1. Thread 클래스와 Runnable 인터페이스는 정확히 무엇이 다른 것일까?
 클래스와 인터페이스 이름만 봐도 다른거아냐?라고 할 수 있지만, 조금 헷갈리는 부분이 있어 정리하게 되었다. <br><br>
 Oracle의 [Thread 공식문서](https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html)에서 보면 아래와 같이 Runnable 인터페이스를 구현하고 있다. 
 
@@ -71,7 +71,7 @@ Runnable 인터페이스를 구현하여 스레드를 생성하는 방법을 사
 
 <br><br><br>
 
-### 2. Client와 연결될 때의 Port번호는 무엇일까?
+## 2. Client와 연결될 때의 Port번호는 무엇일까?
 HTTP Request Header에서 위의 한 줄만 읽어 logger.debug()를 통해 출력하였더니 아래와 같은 결과가 나왔다. <br>
 
 <img width="1442" alt="port" src="https://github.com/zzawang/be-was-neon/assets/103445254/4ceb9a06-7905-4e70-bab7-107a43997013">
@@ -81,7 +81,7 @@ HTTP Request Header에서 위의 한 줄만 읽어 logger.debug()를 통해 출�
 
 <br><br><br>
 
-### 3. CDN(Content Delivery Network)
+## 3. CDN(Content Delivery Network)
 사실 나는 `GET /index.html HTTP/1.1` 이런식으로 요청이 오면 서버에서 html, css, img 등등 필요한 모든 자원들을 모아 HTTP에 실어서 브라우저에 보내는 줄 알았다...😅 <br>
 하지만 HTTP Request Header를 한 줄씩 출력해보면서 각 리소스마다 GET 요청을 보낸다는 것을 알게 되었고, 웹페이지를 렌더링하는 데 필요한 css 파일, 이미지 같은 리소스들은 각각 클라이언트에게 GET 요청을 통해 전달받고 이러한 방식으로 웹 페이지의 모든 리소스를 받으면 브라우저에서 페이지가 완전히 렌더링된다는 것을 알게 되었다. <br><br>
 
