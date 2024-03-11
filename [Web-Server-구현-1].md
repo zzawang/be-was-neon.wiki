@@ -57,7 +57,7 @@ public class MyRunnable implements Runnable {
 > Runnable를 구현하고 있는 Thread의 인자에 왜 Runnable를 넣는 것인가?
 <br>
 
-Runnable 인터페이스를 구현하면 해당 클래스의 인스턴스를 스레드로 실행할 수 있다. Runnable 인터페이스에는 `run()` 메서드가 정의되어 있는데, 이 메서드에 원하는 작업을 작성하면 스레드가 해당 작업을 실행할 수 있다. 즉, Runnable 인터페이스 구현체를 인자로 받으면 `thread.start()`를 했을 때 Runnable 인터페이스 구현체 내부의 `run()`메소드를 실행하는 것이다. <br> 
+Runnable을 구현한 클래스는 인스턴스화한 Thread 인스턴스에 자신을 대상으로 전달하여 Thread를 subclassing하지 않고도 실행할 수 있다. Runnable 인터페이스에는 `run()` 메서드가 정의되어 있는데, 이 메서드에 원하는 작업을 작성하면 스레드가 해당 작업을 실행할 수 있다. 즉, Runnable 인터페이스 구현체를 인자로 받으면 `thread.start()`를 했을 때 Runnable 인터페이스 구현체 내부의 `run()`메소드를 실행하는 것이다. <br> 
  
 🤓 내 식대로 비유를 하자면, 스레드의 `start()`메소드가 턴테이블이라면, 스레드 또는 Runnable 인터페이스 구현체의 `run()`메소드는 LP판인 것이다.
 
@@ -67,7 +67,22 @@ Runnable 인터페이스를 구현하여 스레드를 생성하는 방법을 사
 
 <br>
 
-하지만, 위와 같이 Thread와 Runnable을 직접 사용하는 방식들은 한계점이 존재한다. 이 방식들은 초기 자바에서 사용했던 방식으로 저수준이며 값의 반환이 불가능하다. 또한, 매번 스레드를 생성하고 종료하면서 오버헤드가 발생하고 관리가 어렵다. 이와 같은 문제점들을 개선시키기 위해 자바5부터 **Executor**, **ExecutorService**, **ScheduledExecutionService**와 **Callable**, **Future**가 등장하였고 자바8부터는 **CompletableFutur**e가, 자바 19(정식으로는 21)부터는 **Project Loom**이라는 가상 스레드를 사용하는 방식이 도입되었다고 한다.
+하지만, 위와 같이 Thread와 Runnable을 직접 사용하는 방식들은 한계점이 존재한다. 이 방식들은 초기 자바에서 사용했던 방식으로 저수준이며 값의 반환이 불가능하다. 또한, 매번 스레드를 생성하고 종료하면서 오버헤드가 발생하고 관리가 어렵다. 이와 같은 문제점들을 개선시키기 위해 자바5부터 **Executor**, **ExecutorService**, **ScheduledExecutionService**와 **Callable**, **Future**가 등장하였고 자바8부터는 **CompletableFuture**가, 자바 19(정식으로는 21)부터는 **Project Loom**이라는 가상 스레드를 사용하는 방식이 도입되었다고 한다.
+<br><br><br>
+
+### 2. Client와 연결될 때의 Port번호는 무엇일까?
+HTTP Request Header에서 위의 한 줄만 읽어 logger.debug()를 통해 출력하였더니 아래와 같은 결과가 나왔다. <br>
+
+<img width="1442" alt="port" src="https://github.com/zzawang/be-was-neon/assets/103445254/4ceb9a06-7905-4e70-bab7-107a43997013">
 
 
-### 2. 
+
+### 3. CDN(Content Delivery Network)
+사실 나는 `GET /index.html HTTP/1.1` 이런식으로 요청이 오면 서버에서 html, css, img 등등 필요한 모든 자원들을 모아 HTTP에 실어서 브라우저에 보내는 줄 알았다...😅 <br>
+하지만 HTTP Request Header를 한 줄씩 출력해보면서 각 리소스마다 GET 요청을 보낸다는 것을 알게 되었고, 웹페이지를 렌더링하는 데 필요한 css 파일, 이미지 같은 리소스들은 각각 클라이언트에게 GET 요청을 통해 전달받고 이러한 방식으로 웹 페이지의 모든 리소스를 받으면 브라우저에서 페이지가 완전히 렌더링된다는 것을 알게 되었다. <br><br>
+
+🤔 그렇다면, 전달받은 html파일을 읽으면서 필요한 각각의 리소스들을 그때그때 GET 요청 보내는 것은 너무 비효율적인 것이 아닌가? <br>
+🤯 만약 엄청 긴 html파일에 이미지가 무수히 많다면 GET 요청이 그만큼 길어질텐데 과부하가 발생하지 않을까? <br><br><br>
+
+이와 같은 문제점들을 개선하기 위해 CDN이라는 콘텐츠 전송 기술을 사용할 수 있다. <br>
+Content Delivery Network의 약자인 CDN은 서버와 사용자 사이의 물리적인 거리를 줄여 콘텐츠 로딩에 소요되는 시간을 최소화할 수 있다. CDN은 각 지역에 캐시 서버(PoP, Points of presence)를 분산 배치해, 근접한 사용자의 요청에 **원본 서버가 아닌 캐시 서버가 콘텐츠를 전달**한다. 캐시에 필요한 콘텐츠가 있는 경우 바로 전송하고 **만약 캐시에 없는 경우, CDN은 원본 서버로부터 콘텐츠를 가져와 캐시에 저장한 후 클라이언트에게 전송**한다. 대표적인 사례로 넷플릭스, 에어비앤비, NC소프트나 카카오게임즈 같은 온라인 게임 기업 또한 CDN을 사용한다고 한다.
