@@ -1,8 +1,6 @@
 # 📚 학습 내용
 <br>
 
-# ✏️ 웹 서버 1단계 - index.html 응답
-
 ## 1. Thread 클래스와 Runnable 인터페이스는 정확히 무엇이 다른 것일까?
 클래스와 인터페이스 이름만 봐도 다른거아냐?라고 할 수 있지만, 조금 헷갈리는 부분이 있어 정리하게 되었다. <br><br>
 Oracle의 [Thread 공식문서](https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html)에서 보면 아래와 같이 Runnable 인터페이스를 구현하고 있다. 
